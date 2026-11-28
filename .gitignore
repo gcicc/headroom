@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Local only: the original scout and internal notes (portfolio detail beyond SPEC.md's public scope)
+next-steps.md
+hf_recon.py
+lanes.toml
+recon.qmd
+recon.html
+data/digest.*
+data/seen.jsonl

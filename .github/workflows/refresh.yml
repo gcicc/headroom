@@ -1,0 +1,32 @@
+name: HEADROOM Refresh
+
+# Every 6 hours (UTC), per SPEC.md. The workflow only regenerates data/ and docs/ and commits
+# them; Pages serves /docs on main (03-Tools/project-management/docs/PUBLISHING-PROTOCOL.md).
+# A failed Hub refresh still commits: the page then states the failure and shows the last
+# good data (SPEC done criterion 3).
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Test
+        run: python -m pip install -q pytest && python -m pytest -q tests
+      - name: Refresh and render
+        run: python run.py
+      - name: Commit and push
+        run: |
+          git config user.name "HEADROOM Bot"
+          git config user.email "action@github.com"
+          git add docs/ data/
+          git diff --cached --quiet || git commit -m "chore: refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
