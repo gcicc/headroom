@@ -202,10 +202,10 @@ def try_half(latest: dict) -> str:
 
 CSS = """
 :root{--bg:#f7f5f0;--panel:#fffdf8;--ink:#1c1b19;--muted:#6b675f;--line:#e2ddd2;
---accent:#b4541e;--accent-soft:#f3e2d6;--ok:#2f6f4e;--ok-soft:#dcefe3;--warn:#8a6100;
+--accent:#6a3fb5;--accent-soft:#ece5f7;--ok:#2f6f4e;--ok-soft:#dcefe3;--warn:#8a6100;
 --warn-soft:#f6ecd0;--bad:#9b2c2c;--bad-soft:#f6dcdc;--bar:#d8cfbf}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--panel:#1c1a17;
---ink:#ece7dd;--muted:#a39d91;--line:#2e2b26;--accent:#e08a52;--accent-soft:#3a2617;--ok:#7cc79d;
+--ink:#ece7dd;--muted:#a39d91;--line:#2e2b26;--accent:#b39ddb;--accent-soft:#2a2238;--ok:#7cc79d;
 --ok-soft:#1d3327;--warn:#e2b54f;--warn-soft:#3a2f12;--bad:#ec8f8f;--bad-soft:#3d1d1d;--bar:#3b3630}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
@@ -278,7 +278,10 @@ def render(latest: dict, history: list[dict], status: dict) -> str:
 <meta name="description" content="Where open models are heading, and what runs on an 8 GB laptop GPU.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head>
+<style>{CSS}</style>
+<link rel="stylesheet" href="https://gcicc.github.io/suite/network.css">
+<script src="https://gcicc.github.io/suite/network.js" data-section="headroom"
+        data-built="{e(fetched)}" data-next="every 6 hours" defer></script></head>
 <body><div class="wrap">
 <header class="mast"><h1>HEADROOM</h1>
 <p>Where open models are heading · what runs on an {e(GPU_NAME)}</p>
