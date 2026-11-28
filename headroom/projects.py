@@ -2,12 +2,13 @@
 
 Seeded from lanes.toml (2026-09) and updated for the 2026-11-27 portfolio review: archived
 projects (robot-dog, indoor-drone) are dropped. Public by Greg's decision (SPEC Q3): project
-names may appear on the page. Edit this map when projects start or stop.
+names may appear on the page, with greg-voice billed as "g-voice" (Greg, 2026-11-27). Edit
+this map when projects start or stop.
 """
 
 TASK_PROJECTS: dict[str, list[str]] = {
-    "text-to-speech": ["greg-voice", "mini-reachy"],
-    "automatic-speech-recognition": ["greg-voice", "transcripts"],
+    "text-to-speech": ["g-voice", "mini-reachy"],
+    "automatic-speech-recognition": ["g-voice", "transcripts"],
     "robotics": ["mini-reachy"],
     "text-generation": ["mini-reachy"],
     "image-text-to-text": ["mini-reachy", "photo-tools"],

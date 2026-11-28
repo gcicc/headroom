@@ -47,7 +47,7 @@ A public, self-refreshing page with two halves given **equal billing**:
 
    Trend lines appear once there are 4 weekly snapshots, and the page says so until then.
 5. **Project tags.** Each to-try row names the live project it would feed, from `lanes.toml`
-   (e.g. greg-voice and mini-reachy for speech synthesis, transcripts for speech-to-text,
+   (e.g. g-voice and mini-reachy for speech synthesis, transcripts for speech-to-text,
    comfy-what for image).
 6. **Same build as the suite.** No LLM, no HF token, no new dependencies without asking.
 
